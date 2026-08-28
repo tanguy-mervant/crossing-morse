@@ -1,0 +1,30 @@
+{
+  "name": "crossing-morse",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Jeu web d'apprentissage du morse international par la methode Koch",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "less": "^4.3.0",
+    "tsx": "^4.23.12",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

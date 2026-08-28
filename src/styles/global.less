@@ -1,0 +1,1155 @@
+@import 'variables.less';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: @bg-deep;
+  color: @text;
+  font-family: @font-ui;
+  font-size: 16px;
+  line-height: 1.45;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+// --- Boutons partagés --------------------------------------------------------
+
+.icon-button {
+  .pressable();
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border: 1px solid @line;
+  border-radius: @radius;
+  background: @bg-raised;
+  font-size: 20px;
+
+  &:hover:not(:disabled) {
+    border-color: @line-strong;
+  }
+
+  &--ghost {
+    border-color: transparent;
+    background: none;
+  }
+}
+
+.primary-button {
+  .pressable();
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid @glow-soft;
+  border-radius: @radius;
+  background: linear-gradient(180deg, fade(@glow, 22%), fade(@glow-soft, 10%));
+  color: @glow-core;
+  font-size: 17px;
+  font-weight: 650;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(180deg, fade(@glow, 34%), fade(@glow-soft, 16%));
+  }
+
+  &:disabled {
+    border-color: @line;
+    background: @bg-raised;
+    color: @text-dim;
+  }
+}
+
+.ghost-button {
+  .pressable();
+  padding: 12px 18px;
+  border: 1px solid @line;
+  border-radius: @radius;
+  background: transparent;
+  color: @text-muted;
+
+  &:hover:not(:disabled) {
+    border-color: @line-strong;
+    color: @text;
+  }
+}
+
+.danger-button {
+  .pressable();
+  padding: 12px 18px;
+  border: 1px solid @danger-dark;
+  border-radius: @radius;
+  background: fade(@danger, 14%);
+  color: @danger;
+
+  &:hover:not(:disabled) {
+    background: fade(@danger, 24%);
+  }
+}
+
+.big-button {
+  .pressable();
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 18px 20px;
+  border: 1px solid @line;
+  border-radius: @radius-lg;
+  background: @bg-raised;
+  text-align: left;
+
+  &:hover:not(:disabled) {
+    border-color: @glow-soft;
+    box-shadow: 0 0 0 1px fade(@glow-soft, 25%);
+  }
+
+  &__title {
+    font-size: 19px;
+    font-weight: 650;
+  }
+
+  &__hint {
+    color: @text-muted;
+    font-size: 13px;
+  }
+
+  &--danger:hover:not(:disabled) {
+    border-color: @danger-dark;
+    box-shadow: 0 0 0 1px fade(@danger, 25%);
+  }
+}
+
+.section-title {
+  margin: 24px 0 8px;
+  color: @text-muted;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.empty {
+  color: @text-dim;
+  font-size: 14px;
+}
+
+// --- Chargement --------------------------------------------------------------
+
+.loading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 40%, fade(@glow-soft, 10%), @bg-deep 65%);
+  text-align: center;
+
+  &__title {
+    font-size: clamp(30px, 8vw, 46px);
+    color: @glow-core;
+    text-shadow: 0 0 24px fade(@glow, 45%);
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: @text-muted;
+  }
+
+  &__bar {
+    width: min(360px, 80vw);
+    height: 10px;
+    margin-top: 20px;
+    border: 1px solid @line-strong;
+    border-radius: 999px;
+    background: @bg;
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    background: linear-gradient(90deg, @glow-soft, @glow-core);
+    transition: width 180ms ease;
+  }
+
+  &__percent {
+    margin: 0;
+    color: @text-dim;
+    font-family: @font-mono;
+    font-size: 13px;
+  }
+}
+
+// --- Menu principal ----------------------------------------------------------
+
+.menu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px 16px 28px;
+  overflow-y: auto;
+  background: radial-gradient(circle at 50% 0%, fade(@glow-soft, 8%), @bg-deep 60%);
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__title {
+    flex: 1;
+    text-align: center;
+    font-size: clamp(20px, 5.5vw, 28px);
+    color: @glow-core;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.stats-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px;
+  border: 1px solid @line;
+  border-radius: @radius;
+  background: @bg-raised;
+  text-align: center;
+
+  &__value {
+    color: @glow-core;
+    font-family: @font-mono;
+    font-size: 24px;
+  }
+
+  &__label {
+    color: @text-muted;
+    font-size: 12px;
+  }
+}
+
+// --- Écrans génériques -------------------------------------------------------
+
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid @line;
+    background: @bg;
+
+    h1 {
+      flex: 1;
+      font-size: 18px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 16px 32px;
+    overflow-y: auto;
+  }
+
+  &__intro {
+    margin: 0;
+    color: @text-muted;
+    font-size: 14px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__label {
+    color: @text-muted;
+    font-size: 13px;
+  }
+
+  input[type='text'] {
+    padding: 12px 14px;
+    border: 1px solid @line;
+    border-radius: @radius;
+    background: @bg-raised;
+    color: @text;
+    font: inherit;
+
+    &:focus-visible {
+      .focus-ring();
+    }
+  }
+}
+
+.profile__notice {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid @line;
+  border-left: 3px solid @glow-soft;
+  border-radius: @radius-sm;
+  background: @bg-raised;
+  color: @text-muted;
+  font-size: 13px;
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid @line;
+    border-radius: @radius;
+    background: @bg-raised;
+  }
+
+  &__preset {
+    font-weight: 600;
+  }
+
+  &__meta,
+  &__ratios {
+    color: @text-muted;
+    font-size: 12px;
+  }
+}
+
+// --- Contrôles de formulaire -------------------------------------------------
+
+.params {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  &__note {
+    margin: -8px 0 0;
+    color: @text-dim;
+    font-size: 12px;
+  }
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__track {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    flex: 0 0 auto;
+    border: 1px solid @line-strong;
+    border-radius: 999px;
+    background: @bg-raised;
+    transition: background-color 160ms ease;
+  }
+
+  &__thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: @text-dim;
+    transition:
+      transform 160ms ease,
+      background-color 160ms ease;
+  }
+
+  input:checked + &__track {
+    background: fade(@glow, 28%);
+
+    .toggle__thumb {
+      transform: translateX(20px);
+      background: @glow-core;
+    }
+  }
+
+  input:focus-visible + &__track {
+    .focus-ring();
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__label {
+    font-size: 15px;
+  }
+
+  &__hint {
+    color: @text-muted;
+    font-size: 12px;
+  }
+
+  &.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+
+    output {
+      color: @glow-core;
+      font-family: @font-mono;
+    }
+  }
+
+  input[type='range'] {
+    width: 100%;
+    accent-color: @glow;
+  }
+}
+
+.segmented {
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  legend {
+    padding: 0 0 8px;
+    color: @text-muted;
+    font-size: 13px;
+  }
+
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+  }
+
+  &__option {
+    .pressable();
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid @line;
+    border-radius: @radius;
+    background: @bg-raised;
+    text-align: left;
+
+    &.is-active {
+      border-color: @glow-soft;
+      background: fade(@glow, 14%);
+    }
+  }
+
+  &__label {
+    font-weight: 600;
+  }
+
+  &__hint {
+    color: @text-muted;
+    font-size: 12px;
+  }
+}
+
+// --- Leçons et lettres -------------------------------------------------------
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-card {
+  .pressable();
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 6px;
+  border: 1px solid @line;
+  border-radius: @radius;
+  background: @bg-raised;
+
+  &.is-active {
+    border-color: @glow-soft;
+    background: fade(@glow, 16%);
+  }
+
+  &.is-done::after {
+    content: '✓';
+    color: @glow-soft;
+    font-size: 11px;
+  }
+
+  &__id {
+    color: @text-muted;
+    font-size: 11px;
+  }
+
+  &__added {
+    color: @glow-core;
+    font-family: @font-mono;
+    font-size: 17px;
+    letter-spacing: 0.06em;
+  }
+
+  &__steps {
+    color: @text-dim;
+    font-size: 11px;
+  }
+}
+
+.lesson-detail {
+  padding: 14px;
+  border: 1px solid @line;
+  border-radius: @radius;
+  background: @bg-raised;
+
+  &__letters {
+    margin: 0 0 4px;
+    color: @glow-core;
+    font-family: @font-mono;
+    font-size: 16px;
+    letter-spacing: 0.14em;
+    word-break: break-word;
+  }
+
+  &__meta {
+    margin: 0;
+    color: @text-muted;
+    font-size: 13px;
+  }
+}
+
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 8px;
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+.letter-chip {
+  .pressable();
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  border: 1px solid @line;
+  border-radius: @radius;
+  background: @bg-raised;
+
+  &.is-active {
+    border-color: @glow-soft;
+    background: fade(@glow, 16%);
+  }
+
+  &__letter {
+    font-family: @font-mono;
+    font-size: 18px;
+  }
+
+  &__morse {
+    color: @text-dim;
+    font-family: @font-mono;
+    font-size: 11px;
+  }
+}
+
+// --- Fenêtres modales --------------------------------------------------------
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 8, 6, 0.72);
+    backdrop-filter: blur(2px);
+  }
+
+  &__panel {
+    position: relative;
+    display: flex;
+    max-height: 88vh;
+    width: min(460px, 100%);
+    flex-direction: column;
+    border: 1px solid @line-strong;
+    border-radius: @radius-lg;
+    background: @bg-panel;
+    box-shadow: @panel-shadow;
+
+    &--wide {
+      width: min(560px, 100%);
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid @line;
+
+    h2 {
+      flex: 1;
+      font-size: 17px;
+    }
+  }
+
+  &__body {
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  &__footer {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding: 14px 16px;
+    border-top: 1px solid @line;
+  }
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result {
+  &__intro {
+    margin: 0 0 14px;
+    color: @text-muted;
+  }
+
+  &__detail {
+    margin: 14px 0 0;
+    padding-left: 18px;
+    color: @text-muted;
+    font-size: 13px;
+  }
+}
+
+// --- Partie ------------------------------------------------------------------
+
+.game {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: @bg-deep;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-bottom: 1px solid @line;
+    background: @bg;
+  }
+
+  &__progress {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__progress-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: @bg-raised;
+    overflow: hidden;
+  }
+
+  &__progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, @glow-soft, @glow-core);
+    transition: width 320ms ease;
+  }
+
+  &__progress-label {
+    color: @text-muted;
+    font-size: 11px;
+  }
+
+  &__preset {
+    color: @text-dim;
+    font-size: 12px;
+  }
+
+  &__stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  // La consigne est ancree en bas de la zone de jeu, derriere la luciole :
+  // au centre elle recouvrait les pastilles des trois chemins.
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px 12px 10px;
+    pointer-events: none;
+  }
+
+  &__panel {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid @line;
+    background: @bg;
+  }
+}
+
+.phaser-host {
+  position: absolute;
+  inset: 0;
+
+  canvas {
+    display: block;
+  }
+}
+
+// --- Consigne du bas de la zone de jeu ---------------------------------------
+
+.prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  max-width: min(440px, 92%);
+  padding: 6px 16px 8px;
+  border: 1px solid @line-strong;
+  border-radius: @radius-lg;
+  background: rgba(8, 18, 12, 0.78);
+  backdrop-filter: blur(3px);
+  pointer-events: auto;
+  text-align: center;
+
+  &--idle {
+    border-color: @line;
+    background: rgba(8, 18, 12, 0.55);
+  }
+
+  &.is-assisted {
+    border-color: @gold;
+  }
+
+  &__label {
+    margin: 0;
+    color: @text-muted;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  /** Le bouton de reecoute est place a cote de la figure, pas en dessous. */
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /**
+   * En ligne plutot qu'en colonne : quand l'assistance revele le caractere ET
+   * son code, la bulle reste basse et ne remonte pas sur la luciole.
+   */
+  &__figure {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__char {
+    color: @glow-core;
+    font-family: @font-mono;
+    font-size: clamp(34px, 10vw, 52px);
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 0 26px fade(@glow, 55%);
+  }
+
+  &__morse {
+    color: @glow-soft;
+    font-family: @font-mono;
+    font-size: clamp(14px, 4vw, 20px);
+    letter-spacing: 0.1em;
+  }
+
+  &__wave {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: clamp(32px, 9vw, 46px);
+
+    i {
+      width: 8px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, @glow-core, @glow-soft);
+      animation: wave 1s ease-in-out infinite;
+    }
+
+    i:nth-child(2) {
+      animation-delay: 0.16s;
+    }
+
+    i:nth-child(3) {
+      animation-delay: 0.32s;
+    }
+  }
+
+  &__replay {
+    .pressable();
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    border: 1px solid @line-strong;
+    border-radius: 999px;
+    background: @bg-raised;
+    color: @text;
+    font-size: 15px;
+  }
+
+  &__hint {
+    margin: 0;
+    color: @text-muted;
+    font-size: 12px;
+  }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    height: 24%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+// --- Inventaire --------------------------------------------------------------
+
+.inventory {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    min-height: 48px;
+    padding: 4px;
+    border: 1px solid @line;
+    border-radius: @radius-sm;
+    background: rgba(8, 18, 12, 0.8);
+
+    &.is-locked {
+      opacity: 0.4;
+    }
+
+    &.is-highlighted {
+      border-color: @glow;
+      box-shadow: 0 0 0 2px fade(@glow, 35%);
+    }
+  }
+
+  &__glyph {
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  &__char {
+    color: @glow-core;
+    font-family: @font-mono;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+}
+
+.assist-button {
+  .pressable();
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 54px;
+  padding: 6px 2px;
+  border: 1px solid @gold;
+  border-radius: @radius-sm;
+  background: rgba(8, 18, 12, 0.85);
+  color: @gold;
+  pointer-events: auto;
+
+  &__label {
+    font-size: 10px;
+  }
+
+  &.is-active,
+  &:disabled {
+    border-color: @line;
+    color: @text-dim;
+  }
+}
+
+// --- Clavier -----------------------------------------------------------------
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  &.is-disabled {
+    opacity: 0.55;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+  }
+}
+
+.key {
+  .pressable();
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 52px;
+  height: 44px;
+  border: 1px solid @line-strong;
+  border-radius: @radius-sm;
+  background: @bg-raised;
+  font-family: @font-mono;
+  font-size: 16px;
+
+  &:hover:not(:disabled) {
+    border-color: @glow-soft;
+  }
+
+  &--locked {
+    border-color: @line;
+    background: @bg;
+    color: @text-dim;
+    opacity: 0.45;
+  }
+
+  &--error {
+    animation: blink-error 420ms ease;
+  }
+}
+
+@keyframes blink-error {
+  0%,
+  100% {
+    background: @bg-raised;
+    border-color: @line-strong;
+  }
+  20%,
+  60% {
+    background: fade(@danger, 60%);
+    border-color: @danger;
+  }
+  40%,
+  80% {
+    background: @bg-raised;
+    border-color: @danger-dark;
+  }
+}
+
+// --- Touche morse ------------------------------------------------------------
+
+.morse-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  &__input {
+    min-height: 26px;
+    color: @glow-core;
+    font-family: @font-mono;
+    font-size: 22px;
+    letter-spacing: 0.14em;
+  }
+
+  &__placeholder {
+    color: @text-dim;
+    font-family: @font-ui;
+    font-size: 12px;
+    letter-spacing: normal;
+  }
+
+  &__button {
+    .pressable();
+    width: min(340px, 92%);
+    padding: 22px 20px;
+    border: 2px solid @glow-soft;
+    border-radius: @radius-lg;
+    background: linear-gradient(180deg, fade(@glow, 20%), fade(@glow-soft, 8%));
+    color: @glow-core;
+    font-size: 17px;
+    font-weight: 650;
+    touch-action: none;
+
+    &.is-pressed {
+      background: linear-gradient(180deg, fade(@glow, 55%), fade(@glow, 30%));
+      box-shadow: 0 0 26px fade(@glow, 45%);
+      transform: translateY(2px);
+    }
+
+    &.is-error {
+      animation: blink-error 420ms ease;
+    }
+
+    &:disabled {
+      border-color: @line;
+      background: @bg-raised;
+      color: @text-dim;
+      box-shadow: none;
+    }
+  }
+
+  &__hint {
+    margin: 0;
+    color: @text-dim;
+    font-size: 11px;
+  }
+}
+
+// --- Adaptations écran étroit ------------------------------------------------
+
+@media (max-width: 420px) {
+  .key {
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .inventory__item {
+    width: 44px;
+    min-height: 40px;
+  }
+
+  .assist-button {
+    width: 44px;
+  }
+}
+
+@media (max-height: 620px) {
+  .morse-key__button {
+    padding: 14px 20px;
+  }
+}

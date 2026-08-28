@@ -1,0 +1,56 @@
+// Palette « sous-bois nocturne », accordée aux textures pixel art de Phaser.
+@bg-deep:      #070d0a;
+@bg:           #0b1610;
+@bg-raised:    #12211a;
+@bg-panel:     #0e1a14;
+@line:         #24382b;
+@line-strong:  #3d5a3f;
+
+@text:         #e8efe4;
+@text-muted:   #9bae9c;
+@text-dim:     #6b7f6e;
+
+@glow:         #bff05e;
+@glow-soft:    #8fd44a;
+@glow-core:    #f4ffb0;
+@danger:       #d8564a;
+@danger-dark:  #7d2b25;
+@water:        #4fa3c7;
+@gold:         #d8a441;
+
+@radius-sm: 6px;
+@radius:    10px;
+@radius-lg: 16px;
+
+@font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+@font-mono: 'Courier New', ui-monospace, monospace;
+
+@panel-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+
+.focus-ring() {
+  outline: 2px solid @glow;
+  outline-offset: 2px;
+}
+
+.pressable() {
+  cursor: pointer;
+  transition:
+    transform 90ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    .focus-ring();
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
